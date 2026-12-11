@@ -231,7 +231,7 @@ app.use(async (req, res, next) => {
 
       logData.flag = fileName;
 
-      if (!isNaN(logData.flag)) {
+      if (!isNaN(logData.flag) && logData.method === "POST:secret") {
         addDoc(collection(db, "requests"), logData)
           .then((docRef) => {
             // realtime notify viewer
